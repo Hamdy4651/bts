@@ -33,7 +33,7 @@ function ServicesPage() {
       <div className="container-page">
         <Reveal>
           <div className="max-w-3xl">
-            <div className="text-xs font-semibold uppercase tracking-[0.2em] text-[#009AD9]">
+            <div className="text-xs font-semibold uppercase tracking-[0.2em] text-[#588505]">
               {t("services.eyebrow")}
             </div>
             <h1 className="mt-3 text-4xl lg:text-6xl font-bold text-white">
@@ -51,7 +51,7 @@ function ServicesPage() {
                 <Link
                   to="/services/$slug"
                   params={{ slug: s.slug }}
-                  className="group block h-full rounded-2xl bg-[#082D3B] border border-white/5 overflow-hidden hover:border-[#009AD9]/50 transition-all"
+                  className="group block h-full rounded-2xl bg-[#082D3B] border border-white/5 overflow-hidden hover:border-[#588505]/50 transition-all"
                 >
                   <div className="relative aspect-[16/10] overflow-hidden">
                     <img
@@ -62,17 +62,17 @@ function ServicesPage() {
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#082D3B] to-transparent" />
                     <div className="absolute top-4 left-4 grid h-11 w-11 place-items-center rounded-xl bg-[#04242F]/80 backdrop-blur border border-white/10">
-                      <Icon className="h-5 w-5 text-[#009AD9]" />
+                      <Icon className="h-5 w-5 text-[#588505]" />
                     </div>
                   </div>
                   <div className="p-6">
-                    <h3 className="text-xl font-bold text-white group-hover:text-[#009AD9] transition-colors">
+                    <h3 className="text-xl font-bold text-white group-hover:text-[#588505] transition-colors">
                       {tr(s.title, lang)}
                     </h3>
                     <p className="mt-2 text-sm text-[#9CA3AF] leading-relaxed">
                       {tr(s.short, lang)}
                     </p>
-                    <div className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[#009AD9] group-hover:gap-2.5 transition-all">
+                    <div className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[#588505] group-hover:gap-2.5 transition-all">
                       {t("services.more")} <ArrowRight className="h-4 w-4" />
                     </div>
                   </div>

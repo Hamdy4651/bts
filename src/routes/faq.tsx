@@ -40,7 +40,7 @@ function FaqPage() {
       <div className="container-page max-w-4xl">
         <Reveal>
           <div className="text-center">
-            <div className="text-xs font-semibold uppercase tracking-[0.2em] text-[#009AD9]">
+            <div className="text-xs font-semibold uppercase tracking-[0.2em] text-[#588505]">
               {t("faq.eyebrow")}
             </div>
             <h1 className="mt-3 text-4xl lg:text-6xl font-bold text-white">{t("faq.title")}</h1>
@@ -55,7 +55,7 @@ function FaqPage() {
               onChange={(e) => setQ(e.target.value)}
               placeholder={t("faq.search")}
               maxLength={120}
-              className="w-full rounded-xl border border-white/10 bg-[#082D3B] pl-12 pr-4 py-4 text-white placeholder:text-[#9CA3AF] focus:border-[#009AD9] focus:ring-2 focus:ring-[#009AD9]/20 outline-none"
+              className="w-full rounded-xl border border-white/10 bg-[#082D3B] pl-12 pr-4 py-4 text-white placeholder:text-[#9CA3AF] focus:border-[#588505] focus:ring-2 focus:ring-[#588505]/20 outline-none"
             />
           </div>
         </Reveal>
@@ -72,7 +72,7 @@ function FaqPage() {
               >
                 <span className="text-[16px] font-semibold text-white">{tr(f.q, lang)}</span>
                 <div
-                  className={`grid h-7 w-7 place-items-center rounded-full border border-white/10 text-[#009AD9] transition-transform ${open === f.id ? "rotate-45" : ""}`}
+                  className={`grid h-7 w-7 place-items-center rounded-full border border-white/10 text-[#588505] transition-transform ${open === f.id ? "rotate-45" : ""}`}
                 >
                   +
                 </div>

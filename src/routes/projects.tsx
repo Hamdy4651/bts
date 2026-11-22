@@ -31,7 +31,7 @@ function ProjectsPage() {
       <div className="container-page">
         <Reveal>
           <div className="max-w-3xl">
-            <div className="text-xs font-semibold uppercase tracking-[0.2em] text-[#009AD9]">
+            <div className="text-xs font-semibold uppercase tracking-[0.2em] text-[#588505]">
               {t("projects.eyebrow")}
             </div>
             <h1 className="mt-3 text-4xl lg:text-6xl font-bold text-white">
@@ -56,7 +56,7 @@ function ProjectsPage() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent opacity-90" />
                 <div className="absolute bottom-0 left-0 right-0 p-5">
-                  <div className="text-[10px] font-semibold uppercase tracking-wider text-[#009AD9]">
+                  <div className="text-[10px] font-semibold uppercase tracking-wider text-[#588505]">
                     {tr(p.category, lang)}
                   </div>
                   <div className="mt-1 text-white font-semibold">{tr(p.title, lang)}</div>
@@ -89,7 +89,7 @@ function ProjectsPage() {
                 className="w-full max-h-[85vh] object-contain rounded-2xl"
               />
               <div className="mt-4 text-center">
-                <div className="text-xs text-[#009AD9] uppercase tracking-wider">
+                <div className="text-xs text-[#588505] uppercase tracking-wider">
                   {tr(projects[openIdx].category, lang)}
                 </div>
                 <div className="mt-1 text-white font-semibold">
@@ -98,7 +98,7 @@ function ProjectsPage() {
               </div>
               <button
                 onClick={() => setOpenIdx(null)}
-                className="absolute -top-3 -right-3 grid h-10 w-10 place-items-center rounded-full bg-[#009AD9] text-[#04242F]"
+                className="absolute -top-3 -right-3 grid h-10 w-10 place-items-center rounded-full bg-[#588505] text-[#04242F]"
                 aria-label="Close"
               >
                 <X className="h-5 w-5" />

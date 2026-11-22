@@ -54,7 +54,7 @@ export function Navbar() {
               key={l.to}
               to={l.to}
               activeOptions={{ exact: l.to === "/" }}
-              activeProps={{ className: "text-[#009AD9]" }}
+              activeProps={{ className: "text-[#588505]" }}
               className="text-sm text-white/80 hover:text-white transition-colors relative"
             >
               {l.label}
@@ -66,7 +66,7 @@ export function Navbar() {
           <LangSwitcher lang={lang} setLang={setLang} />
           <Link
             to="/contact"
-            className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-br from-[#009AD9] to-[#036C9B] px-4 py-2.5 text-sm font-semibold text-[#04242F] hover:shadow-[0_12px_32px_-8px_rgba(0,154,217,0.55)] transition-shadow"
+            className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-br from-[#588505] to-[#456B04] px-4 py-2.5 text-sm font-semibold text-[#04242F] hover:shadow-[0_12px_32px_-8px_rgba(88,133,5,0.55)] transition-shadow"
           >
             {t("nav.cta")}
           </Link>
@@ -89,7 +89,7 @@ export function Navbar() {
                 key={l.to}
                 to={l.to}
                 activeOptions={{ exact: l.to === "/" }}
-                activeProps={{ className: "text-[#009AD9]" }}
+                activeProps={{ className: "text-[#588505]" }}
                 className="text-base text-white/85 py-3 border-b border-white/5"
               >
                 {l.label}
@@ -100,7 +100,7 @@ export function Navbar() {
             </div>
             <Link
               to="/contact"
-              className="mt-4 rounded-lg bg-gradient-to-br from-[#009AD9] to-[#036C9B] px-4 py-3.5 text-sm font-semibold text-[#04242F] text-center"
+              className="mt-4 rounded-lg bg-gradient-to-br from-[#588505] to-[#456B04] px-4 py-3.5 text-sm font-semibold text-[#04242F] text-center"
             >
               {t("nav.cta")}
             </Link>
@@ -118,7 +118,7 @@ function LangSwitcher({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => voi
         <button
           key={l}
           onClick={() => setLang(l)}
-          className={`px-3 py-1.5 rounded-full transition-colors ${lang === l ? "bg-[#009AD9] text-[#04242F]" : "text-white/70 hover:text-white"}`}
+          className={`px-3 py-1.5 rounded-full transition-colors ${lang === l ? "bg-[#588505] text-[#04242F]" : "text-white/70 hover:text-white"}`}
         >
           {l.toUpperCase()}
         </button>

@@ -27,7 +27,7 @@ export const Route = createFileRoute("/services/$slug")({
   notFoundComponent: () => (
     <div className="container-page py-32 text-center">
       <h1 className="text-3xl font-bold text-white">Leistung nicht gefunden</h1>
-      <Link to="/services" className="mt-6 inline-flex items-center gap-2 text-[#009AD9]">
+      <Link to="/services" className="mt-6 inline-flex items-center gap-2 text-[#588505]">
         <ArrowLeft className="h-4 w-4" /> Zurück zu allen Leistungen
       </Link>
     </div>
@@ -41,7 +41,7 @@ function ServiceDetailPage() {
   return (
     <>
       <section className="relative pt-10 pb-20 lg:pt-16 lg:pb-28 overflow-hidden">
-        <div className="absolute top-0 right-0 h-[400px] w-[400px] rounded-full bg-[#036C9B]/15 blur-[120px]" />
+        <div className="absolute top-0 right-0 h-[400px] w-[400px] rounded-full bg-[#456B04]/15 blur-[120px]" />
         <div className="container-page relative">
           <Link
             to="/services"
@@ -58,7 +58,7 @@ function ServiceDetailPage() {
                 <div className="mt-8 flex flex-col sm:flex-row gap-3">
                   <Link
                     to="/contact"
-                    className="inline-flex items-center justify-center gap-2 rounded-lg bg-gradient-to-br from-[#009AD9] to-[#036C9B] px-6 py-3.5 text-sm font-semibold text-[#04242F]"
+                    className="inline-flex items-center justify-center gap-2 rounded-lg bg-gradient-to-br from-[#588505] to-[#456B04] px-6 py-3.5 text-sm font-semibold text-[#04242F]"
                   >
                     {t("hero.cta1")}
                   </Link>
@@ -82,7 +82,7 @@ function ServiceDetailPage() {
         <div className="container-page grid lg:grid-cols-2 gap-12">
           <Reveal>
             <div>
-              <div className="text-xs font-semibold uppercase tracking-[0.2em] text-[#009AD9]">
+              <div className="text-xs font-semibold uppercase tracking-[0.2em] text-[#588505]">
                 {t("common.benefits")}
               </div>
               <h2 className="mt-3 text-3xl lg:text-4xl font-bold text-white">
@@ -91,8 +91,8 @@ function ServiceDetailPage() {
               <ul className="mt-7 space-y-3.5">
                 {svc.benefits.map((b: Bilingual) => (
                   <li key={tr(b, lang)} className="flex gap-3">
-                    <div className="mt-0.5 grid h-5 w-5 place-items-center rounded-full bg-[#009AD9]/15">
-                      <Check className="h-3 w-3 text-[#009AD9]" strokeWidth={3} />
+                    <div className="mt-0.5 grid h-5 w-5 place-items-center rounded-full bg-[#588505]/15">
+                      <Check className="h-3 w-3 text-[#588505]" strokeWidth={3} />
                     </div>
                     <span className="text-white/85">{tr(b, lang)}</span>
                   </li>
@@ -102,15 +102,15 @@ function ServiceDetailPage() {
           </Reveal>
           <Reveal delay={0.1}>
             <div>
-              <div className="text-xs font-semibold uppercase tracking-[0.2em] text-[#009AD9]">
+              <div className="text-xs font-semibold uppercase tracking-[0.2em] text-[#588505]">
                 {t("common.features")}
               </div>
               <h2 className="mt-3 text-3xl lg:text-4xl font-bold text-white">Was enthalten ist</h2>
               <ul className="mt-7 space-y-3.5">
                 {svc.features.map((f: Bilingual) => (
                   <li key={tr(f, lang)} className="flex gap-3">
-                    <div className="mt-0.5 grid h-5 w-5 place-items-center rounded-full bg-[#009AD9]/15">
-                      <Check className="h-3 w-3 text-[#009AD9]" strokeWidth={3} />
+                    <div className="mt-0.5 grid h-5 w-5 place-items-center rounded-full bg-[#588505]/15">
+                      <Check className="h-3 w-3 text-[#588505]" strokeWidth={3} />
                     </div>
                     <span className="text-white/85">{tr(f, lang)}</span>
                   </li>
@@ -125,7 +125,7 @@ function ServiceDetailPage() {
         <div className="container-page grid lg:grid-cols-2 gap-12">
           <Reveal>
             <div>
-              <div className="text-xs font-semibold uppercase tracking-[0.2em] text-[#009AD9]">
+              <div className="text-xs font-semibold uppercase tracking-[0.2em] text-[#588505]">
                 {t("quote.title")}
               </div>
               <h2 className="mt-3 text-3xl lg:text-4xl font-bold text-white">

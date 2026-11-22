@@ -32,8 +32,8 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-ring-offset-background: var(--background);
-  --color-brand: #009ad9;
-  --color-brand-2: #036c9b;
+  --color-brand: #588505;
+  --color-brand-2: #456b04;
   --color-ink: #04242f;
   --color-card-elev: #082d3b;
   --color-muted-ink: #9ca3af;
@@ -47,19 +47,19 @@
   --card-foreground: oklch(0.99 0 0);
   --popover: #082d3b;
   --popover-foreground: oklch(0.99 0 0);
-  --primary: #009ad9;
+  --primary: #588505;
   --primary-foreground: #030303;
-  --secondary: #036c9b;
+  --secondary: #456b04;
   --secondary-foreground: #fff;
   --muted: #082d3b;
   --muted-foreground: #9ca3af;
-  --accent: #009ad9;
+  --accent: #588505;
   --accent-foreground: #030303;
   --destructive: oklch(0.62 0.22 28);
   --destructive-foreground: oklch(0.99 0 0);
   --border: oklch(1 0 0 / 8%);
   --input: oklch(1 0 0 / 12%);
-  --ring: #009ad9;
+  --ring: #588505;
 }
 
 .dark {
@@ -92,7 +92,7 @@
     font-weight: 700;
   }
   ::selection {
-    background: #009ad9;
+    background: #588505;
     color: #04242f;
   }
 }
@@ -105,8 +105,8 @@
 
 @utility glow-brand {
   box-shadow:
-    0 0 0 1px rgba(0, 154, 217, 0.18),
-    0 24px 60px -24px rgba(0, 154, 217, 0.35);
+    0 0 0 1px rgba(88, 133, 5, 0.18),
+    0 24px 60px -24px rgba(88, 133, 5, 0.35);
 }
 @utility shadow-card {
   box-shadow:
@@ -114,7 +114,7 @@
     0 30px 60px -30px rgba(0, 0, 0, 0.6);
 }
 @utility text-gradient-brand {
-  background: linear-gradient(135deg, #009ad9 0%, #036c9b 100%);
+  background: linear-gradient(135deg, #588505 0%, #456b04 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;

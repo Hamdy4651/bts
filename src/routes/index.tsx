@@ -91,15 +91,18 @@ function Hero() {
       >
         <source src={heroVideo} type="video/mp4" />
       </video>
-      <div className="pointer-events-none absolute inset-0 -z-10 hidden bg-gradient-to-b from-ink/75 via-ink/65 to-ink lg:block" />
+
+      {/* FIX 1: كان -z-10 (ورا الفيديو فمش بيظهر). دلوقتي z-[1] فوق الفيديو وتحت النص */}
+      <div className="pointer-events-none absolute inset-0 z-[1] hidden bg-gradient-to-b from-ink/80 via-ink/70 to-ink lg:block" />
+
       <div className="container-page relative z-10 py-14 text-center sm:py-16 lg:py-24">
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55 }}
-          className="mx-auto inline-flex items-center gap-2 rounded-full border border-brand/40 bg-background/70 px-4 py-2 text-sm text-foreground backdrop-blur"
+          className="mx-auto inline-flex items-center gap-2 rounded-full border border-[#8cc63f]/40 bg-background/70 px-4 py-2 text-sm text-foreground backdrop-blur"
         >
-          <span className="h-2 w-2 rounded-full bg-brand" />
+          <span className="h-2 w-2 rounded-full bg-[#8cc63f]" />
           {isGerman
             ? "Business Services · Industrie · Erneuerbare Energien"
             : "Business services · Industry · Renewable energy"}
@@ -108,19 +111,20 @@ function Hero() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.08 }}
-          className="mx-auto mt-7 max-w-4xl text-4xl font-bold leading-tight text-foreground sm:text-6xl lg:text-7xl"
+          className="mx-auto mt-7 max-w-4xl text-4xl font-bold leading-tight text-foreground sm:text-6xl lg:text-7xl lg:[text-shadow:0_2px_24px_rgb(0_0_0/0.45)]"
         >
           {isGerman ? (
             <>
               Technik und Business.
               <br />
-              <span className="text-brand">Klar verbunden.</span>
+              {/* FIX 2: أخضر أفتح عشان يبان على الخلفية الغامقة */}
+              <span className="text-[#8cc63f]">Klar verbunden.</span>
             </>
           ) : (
             <>
               Industry and business.
               <br />
-              <span className="text-brand">Clearly connected.</span>
+              <span className="text-[#8cc63f]">Clearly connected.</span>
             </>
           )}
         </motion.h1>
@@ -128,7 +132,7 @@ function Hero() {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.16 }}
-          className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-foreground/80 sm:text-xl"
+          className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-foreground/90 sm:text-xl"
         >
           {isGerman
             ? "BTS unterstützt Industrie- und Energieprojekte mit technischer Projektbegleitung, Business Services und mehrsprachiger Kommunikation."
@@ -142,26 +146,26 @@ function Hero() {
         >
           <Link
             to="/contact"
-            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-brand px-6 py-3 font-semibold text-primary-foreground transition hover:brightness-105"
+            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-[#8cc63f] px-6 py-3 font-semibold text-ink transition hover:brightness-105"
           >
             {isGerman ? "Projekt besprechen" : "Discuss a project"}{" "}
             <ArrowRight className="h-4 w-4" />
           </Link>
           <a
             href="#services"
-            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-foreground/30 bg-background/30 px-6 py-3 font-semibold text-foreground transition hover:border-brand hover:text-brand"
+            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-foreground/40 bg-ink/40 px-6 py-3 font-semibold text-foreground backdrop-blur transition hover:border-[#8cc63f] hover:text-[#8cc63f]"
           >
             {isGerman ? "Leistungen entdecken" : "Explore services"}
           </a>
         </motion.div>
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-sm text-foreground/80">
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-sm text-foreground/90">
           {[
             isGerman ? "Technische Projektbegleitung" : "Technical project support",
             isGerman ? "Business Services" : "Business services",
             isGerman ? "Mehrsprachige Kommunikation" : "Multilingual communication",
           ].map((label) => (
             <span key={label} className="inline-flex items-center gap-2">
-              <Check className="h-4 w-4 text-brand" />
+              <Check className="h-4 w-4 text-[#8cc63f]" />
               {label}
             </span>
           ))}
@@ -169,7 +173,7 @@ function Hero() {
         <a
           href="#categories"
           aria-label={isGerman ? "Leistungen entdecken" : "Explore services"}
-          className="mx-auto mt-12 grid h-10 w-10 place-items-center rounded-full border border-foreground/20 text-foreground/75 transition hover:border-brand hover:text-brand"
+          className="mx-auto mt-12 grid h-10 w-10 place-items-center rounded-full border border-foreground/30 text-foreground/80 transition hover:border-[#8cc63f] hover:text-[#8cc63f]"
         >
           <ArrowDown className="h-4 w-4" />
         </a>

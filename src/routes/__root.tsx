@@ -23,7 +23,7 @@ function NotFoundComponent() {
         <p className="mt-3 text-sm text-[#9CA3AF]">Diese Seite existiert nicht.</p>
         <Link
           to="/"
-          className="mt-6 inline-flex rounded-md bg-[#009AD9] px-4 py-2 text-sm font-semibold text-[#04242F]"
+          className="mt-6 inline-flex rounded-md bg-[#588505] px-4 py-2 text-sm font-semibold text-[#04242F]"
         >
           Zur Startseite
         </Link>
@@ -46,7 +46,7 @@ function ErrorComponent({ error, reset }: { error: unknown; reset: () => void })
             router.invalidate();
             reset();
           }}
-          className="mt-5 rounded-md bg-[#009AD9] px-4 py-2 text-sm font-semibold text-[#04242F]"
+          className="mt-5 rounded-md bg-[#588505] px-4 py-2 text-sm font-semibold text-[#04242F]"
         >
           Erneut versuchen
         </button>
