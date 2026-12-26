@@ -7,6 +7,7 @@ import {
   Check,
   ClipboardCheck,
   Factory,
+  HeartPulse,
   Languages,
   Mail,
   MapPin,
@@ -117,26 +118,37 @@ function Hero() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.7, delay: 0.08 }}
-                className="mt-6 text-4xl font-bold leading-[1.05] text-white sm:text-5xl lg:text-6xl"
+                className="mt-6 text-4xl font-bold leading-[1.05] text-white sm:text-5xl lg:text-[3.5rem]"
               >
                 {isGerman ? (
                   <>
-                    Energie.
+                    Energie und Industrie
                     <br />
-                    Industrie.
-                    <br />
-                    <span className="text-[#8cc63f]">Klar verbunden.</span>
+                    <span className="text-[#8cc63f]">Projekt</span>
                   </>
                 ) : (
                   <>
-                    Energy.
+                    Energy and industry
                     <br />
-                    Industry.
-                    <br />
-                    <span className="text-[#8cc63f]">Clearly connected.</span>
+                    <span className="text-[#8cc63f]">Projects</span>
                   </>
                 )}
               </motion.h1>
+              <div className="mt-5 border-l-4 border-brand pl-4 text-2xl font-bold leading-tight text-white sm:text-3xl">
+                {isGerman ? (
+                  <>
+                    Gemeinsam in eine
+                    <br />
+                    <span className="text-[#8cc63f]">nachhaltige Zukunft.</span>
+                  </>
+                ) : (
+                  <>
+                    Together into a
+                    <br />
+                    <span className="text-[#8cc63f]">sustainable future.</span>
+                  </>
+                )}
+              </div>
               <motion.p
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -144,9 +156,42 @@ function Hero() {
                 className="mt-6 max-w-xl text-base leading-relaxed text-white/75 sm:text-lg"
               >
                 {isGerman
-                  ? "BTS unterstützt Industrie- und Energieprojekte mit technischer Projektbegleitung, Business Services und mehrsprachiger Kommunikation."
-                  : "BTS supports industrial and energy projects with technical project guidance, business services, and multilingual communication."}
+                  ? "BTS – Ihr starker Partner für Investition, Innovation und nachhaltige Entwicklung."
+                  : "BTS – Your strong partner for investment, innovation and sustainable development."}
               </motion.p>
+              <div className="mt-6 grid grid-cols-2 gap-2 sm:grid-cols-4">
+                {[
+                  {
+                    icon: Sun,
+                    title: isGerman ? "Erneuerbare Energien" : "Renewable energies",
+                    text: isGerman ? "Investition & Projekte" : "Investment & projects",
+                  },
+                  {
+                    icon: Wrench,
+                    title: isGerman ? "Projektpartnerschaften" : "Project partnerships",
+                    text: isGerman ? "Planung, Umsetzung und Unterstützung" : "Planning, delivery and support",
+                  },
+                  {
+                    icon: Factory,
+                    title: isGerman ? "Industrie" : "Industry",
+                    text: isGerman ? "Technologie & Innovation" : "Technology & innovation",
+                  },
+                  {
+                    icon: HeartPulse,
+                    title: isGerman ? "Gesundheitswesen" : "Healthcare",
+                    text: isGerman ? "Qualität & Fortschritt" : "Quality & progress",
+                  },
+                ].map(({ icon: Icon, title, text }) => (
+                  <div
+                    key={title}
+                    className="rounded-lg border border-brand/35 bg-[#082d3b]/80 p-3 text-center"
+                  >
+                    <Icon className="mx-auto h-5 w-5 text-[#8cc63f]" />
+                    <div className="mt-2 text-xs font-bold leading-tight text-white">{title}</div>
+                    <div className="mt-1 text-[10px] leading-snug text-white/60">{text}</div>
+                  </div>
+                ))}
+              </div>
               <motion.div
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
