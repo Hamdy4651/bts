@@ -247,7 +247,7 @@ function Categories() {
         <SectionHeading
           eyebrow={lang === "de" ? "Kompetenzen" : "Expertise"}
           title={
-            lang === "de" ? "Technik, Energie und Business" : "Technology, energy and business"
+            lang === "de" ? "Energie und Industrie Projekte" : "Energy and industry projects"
           }
           description={
             lang === "de"
