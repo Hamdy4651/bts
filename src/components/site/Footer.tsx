@@ -15,7 +15,7 @@ export function Footer() {
               <img
                 src={logo}
                 alt="BTS — Business Translations & Service"
-                className="h-12 w-24 rounded-lg bg-white p-1 object-contain"
+                className="h-20 w-36 rounded-lg bg-white p-2 object-contain sm:h-24 sm:w-44"
               />
               <div>
                 <div className="text-white font-bold">{COMPANY.name}</div>
@@ -25,6 +25,19 @@ export function Footer() {
             <p className="mt-5 max-w-md text-sm leading-relaxed text-[#9CA3AF]">
               {t("footer.tagline")}
             </p>
+            <div className="mt-5 flex flex-col gap-2 text-sm text-[#9CA3AF]">
+              <a href={`mailto:${COMPANY.email}`} className="hover:text-white">
+                {COMPANY.email}
+              </a>
+              <a
+                href={`https://${COMPANY.website}`}
+                target="_blank"
+                rel="noreferrer"
+                className="hover:text-white"
+              >
+                {COMPANY.website}
+              </a>
+            </div>
           </div>
 
           <div>

@@ -301,4 +301,6 @@ export const api = {
 export const COMPANY = {
   name: "BTS",
   fullName: "Business Translations & Service",
+  email: "hocine@koulache-bts.com",
+  website: "www.koulache-bts.com",
 };

@@ -38,7 +38,7 @@ export function Navbar() {
           <img
             src={logo}
             alt="BTS — Business Translations & Service"
-            className="h-11 w-[5.5rem] rounded-lg bg-white p-1 object-contain transition-transform group-hover:scale-105"
+            className="h-12 w-32 rounded-md bg-white p-1.5 object-contain transition-transform group-hover:scale-105 lg:h-14 lg:w-40"
           />
           <div className="leading-tight">
             <div className="text-[14px] lg:text-[15px] font-bold text-white">BTS</div>

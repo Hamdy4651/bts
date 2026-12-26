@@ -8,6 +8,8 @@ import {
   ClipboardCheck,
   Factory,
   Languages,
+  Mail,
+  MapPin,
   ShieldCheck,
   Sun,
   Wind,
@@ -67,6 +69,7 @@ function HomePage() {
       <Process />
       <Team />
       <Partnership />
+      <Countries />
       <FinalCta />
       <Contact />
     </>
@@ -78,105 +81,107 @@ function Hero() {
   const isGerman = lang === "de";
 
   return (
-    <section className="relative isolate flex flex-col items-center overflow-hidden bg-ink lg:min-h-[calc(100svh-5rem)] lg:justify-center">
-      <video
-        aria-hidden="true"
-        autoPlay
-        loop
-        muted
-        playsInline
-        preload="metadata"
-        poster={heroPoster}
-        className="relative z-0 block aspect-video w-full shrink-0 object-contain lg:absolute lg:inset-0 lg:h-full lg:object-cover"
-      >
-        <source src={heroVideo} type="video/mp4" />
-      </video>
+    <section className="relative isolate overflow-hidden border-b border-white/10 bg-[#05222c]">
+      <div className="container-page py-6 sm:py-8 lg:py-10">
+        <div className="grid items-stretch overflow-hidden rounded-2xl border border-white/10 bg-[#082d3b] shadow-card lg:min-h-[620px] lg:grid-cols-[1.08fr_0.92fr]">
+          <div className="relative min-h-[280px] overflow-hidden sm:min-h-[420px] lg:min-h-full">
+            <video
+              aria-hidden="true"
+              autoPlay
+              loop
+              muted
+              playsInline
+              preload="metadata"
+              poster={heroPoster}
+              className="absolute inset-0 h-full w-full object-cover"
+            >
+              <source src={heroVideo} type="video/mp4" />
+            </video>
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#05222c]/55 via-transparent to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-[#082d3b]/25" />
+          </div>
 
-      {/* FIX 1: كان -z-10 (ورا الفيديو فمش بيظهر). دلوقتي z-[1] فوق الفيديو وتحت النص */}
-      <div className="pointer-events-none absolute inset-0 z-[1] hidden bg-gradient-to-b from-ink/80 via-ink/70 to-ink lg:block" />
-
-      <div className="container-page relative z-10 py-14 text-center sm:py-16 lg:py-24">
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55 }}
-          className="mx-auto inline-flex items-center gap-2 rounded-full border border-[#8cc63f]/40 bg-background/70 px-4 py-2 text-sm text-foreground backdrop-blur"
-        >
-          <span className="h-2 w-2 rounded-full bg-[#8cc63f]" />
-          {isGerman
-            ? "Business Services · Industrie · Erneuerbare Energien"
-            : "Business services · Industry · Renewable energy"}
-        </motion.div>
-        <motion.h1
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.08 }}
-          className="mx-auto mt-7 max-w-4xl text-4xl font-bold leading-tight text-foreground sm:text-6xl lg:text-7xl lg:[text-shadow:0_2px_24px_rgb(0_0_0/0.45)]"
-        >
-          {isGerman ? (
-            <>
-              Technik und Business.
-              <br />
-              {/* FIX 2: أخضر أفتح عشان يبان على الخلفية الغامقة */}
-              <span className="text-[#8cc63f]">Klar verbunden.</span>
-            </>
-          ) : (
-            <>
-              Industry and business.
-              <br />
-              <span className="text-[#8cc63f]">Clearly connected.</span>
-            </>
-          )}
-        </motion.h1>
-        <motion.p
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.16 }}
-          className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-foreground/90 sm:text-xl"
-        >
-          {isGerman
-            ? "BTS unterstützt Industrie- und Energieprojekte mit technischer Projektbegleitung, Business Services und mehrsprachiger Kommunikation."
-            : "BTS supports industrial and energy projects with technical project guidance, business services, and multilingual communication."}
-        </motion.p>
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.24 }}
-          className="mt-8 flex flex-col justify-center gap-3 sm:flex-row"
-        >
-          <Link
-            to="/contact"
-            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-[#8cc63f] px-6 py-3 font-semibold text-ink transition hover:brightness-105"
-          >
-            {isGerman ? "Projekt besprechen" : "Discuss a project"}{" "}
-            <ArrowRight className="h-4 w-4" />
-          </Link>
-          <a
-            href="#services"
-            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-foreground/40 bg-ink/40 px-6 py-3 font-semibold text-foreground backdrop-blur transition hover:border-[#8cc63f] hover:text-[#8cc63f]"
-          >
-            {isGerman ? "Leistungen entdecken" : "Explore services"}
-          </a>
-        </motion.div>
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-sm text-foreground/90">
-          {[
-            isGerman ? "Technische Projektbegleitung" : "Technical project support",
-            isGerman ? "Business Services" : "Business services",
-            isGerman ? "Mehrsprachige Kommunikation" : "Multilingual communication",
-          ].map((label) => (
-            <span key={label} className="inline-flex items-center gap-2">
-              <Check className="h-4 w-4 text-[#8cc63f]" />
-              {label}
-            </span>
-          ))}
+          <div className="relative flex items-center bg-[radial-gradient(circle_at_top_right,rgba(88,133,5,0.18),transparent_38%),linear-gradient(145deg,#082d3b,#05222c)] px-6 py-10 sm:px-10 lg:px-12">
+            <div className="w-full">
+              <motion.div
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.55 }}
+                className="inline-flex items-center gap-2 rounded-full border border-brand/40 bg-brand/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-brand"
+              >
+                <span className="h-2 w-2 rounded-full bg-brand" />
+                {isGerman
+                  ? "Business · Industrie · Energie"
+                  : "Business · Industry · Energy"}
+              </motion.div>
+              <motion.h1
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.7, delay: 0.08 }}
+                className="mt-6 text-4xl font-bold leading-[1.05] text-white sm:text-5xl lg:text-6xl"
+              >
+                {isGerman ? (
+                  <>
+                    Energie.
+                    <br />
+                    Industrie.
+                    <br />
+                    <span className="text-[#8cc63f]">Klar verbunden.</span>
+                  </>
+                ) : (
+                  <>
+                    Energy.
+                    <br />
+                    Industry.
+                    <br />
+                    <span className="text-[#8cc63f]">Clearly connected.</span>
+                  </>
+                )}
+              </motion.h1>
+              <motion.p
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.7, delay: 0.16 }}
+                className="mt-6 max-w-xl text-base leading-relaxed text-white/75 sm:text-lg"
+              >
+                {isGerman
+                  ? "BTS unterstützt Industrie- und Energieprojekte mit technischer Projektbegleitung, Business Services und mehrsprachiger Kommunikation."
+                  : "BTS supports industrial and energy projects with technical project guidance, business services, and multilingual communication."}
+              </motion.p>
+              <motion.div
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.7, delay: 0.24 }}
+                className="mt-7 flex flex-col gap-3 sm:flex-row"
+              >
+                <Link
+                  to="/contact"
+                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-brand px-6 py-3 font-semibold text-primary-foreground transition hover:brightness-105"
+                >
+                  {isGerman ? "Projekt besprechen" : "Discuss a project"}
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+                <a
+                  href="#services"
+                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-white/20 bg-white/[0.04] px-6 py-3 font-semibold text-white transition hover:border-brand hover:text-brand"
+                >
+                  {isGerman ? "Leistungen entdecken" : "Explore services"}
+                </a>
+              </motion.div>
+              <div className="mt-8 grid grid-cols-2 gap-2 border-t border-white/10 pt-5 text-xs font-medium text-white/75 sm:grid-cols-3">
+                {[
+                  isGerman ? "Projektbegleitung" : "Project support",
+                  isGerman ? "Business Services" : "Business services",
+                  isGerman ? "Mehrsprachige Kommunikation" : "Multilingual communication",
+                ].map((label) => (
+                  <span key={label} className="flex items-center gap-2">
+                    <Check className="h-4 w-4 shrink-0 text-brand" />
+                    {label}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
         </div>
-        <a
-          href="#categories"
-          aria-label={isGerman ? "Leistungen entdecken" : "Explore services"}
-          className="mx-auto mt-12 grid h-10 w-10 place-items-center rounded-full border border-foreground/30 text-foreground/80 transition hover:border-[#8cc63f] hover:text-[#8cc63f]"
-        >
-          <ArrowDown className="h-4 w-4" />
-        </a>
       </div>
     </section>
   );
@@ -725,6 +730,123 @@ function Partnership() {
   );
 }
 
+function Countries() {
+  const { lang } = useLang();
+  const countries = [
+    {
+      code: "DZ",
+      flag: "🇩🇿",
+      name: lang === "de" ? "Algerien" : "Algeria",
+      role:
+        lang === "de"
+          ? "Hauptmarkt und zentrale Projektunterstützung"
+          : "Primary market and central project support",
+      primary: true,
+    },
+    {
+      code: "DE",
+      flag: "🇩🇪",
+      name: lang === "de" ? "Deutschland" : "Germany",
+      role: lang === "de" ? "Europäischer Partnermarkt" : "European partner market",
+    },
+    {
+      code: "EG",
+      flag: "🇪🇬",
+      name: lang === "de" ? "Ägypten" : "Egypt",
+      role: lang === "de" ? "Regionaler Markt" : "Regional market",
+    },
+    {
+      code: "SA",
+      flag: "🇸🇦",
+      name: lang === "de" ? "Saudi-Arabien" : "Saudi Arabia",
+      role: lang === "de" ? "Regionaler Markt" : "Regional market",
+    },
+    {
+      code: "TN",
+      flag: "🇹🇳",
+      name: lang === "de" ? "Tunesien" : "Tunisia",
+      role: lang === "de" ? "Regionaler Markt" : "Regional market",
+    },
+    {
+      code: "LY",
+      flag: "🇱🇾",
+      name: lang === "de" ? "Libyen" : "Libya",
+      role: lang === "de" ? "Regionaler Markt" : "Regional market",
+    },
+  ];
+
+  return (
+    <section className="overflow-hidden border-y border-border bg-[#05222c] py-16 text-white sm:py-20">
+      <div className="container-page">
+        <Reveal>
+          <div className="grid items-end gap-6 lg:grid-cols-[1fr_auto]">
+            <div className="max-w-3xl">
+              <div className="text-xs font-semibold uppercase tracking-[0.18em] text-brand">
+                {lang === "de" ? "Länder" : "Countries"}
+              </div>
+              <h2 className="mt-3 text-3xl font-bold leading-tight sm:text-4xl">
+                {lang === "de"
+                  ? "Unsere internationale Projektpräsenz"
+                  : "Our international project coverage"}
+              </h2>
+              <p className="mt-3 max-w-2xl leading-relaxed text-white/70">
+                {lang === "de"
+                  ? "Technische Unterstützung und klare Business-Kommunikation in Algerien und internationalen Märkten."
+                  : "Technical support and clear business communication across Algeria and international markets."}
+              </p>
+            </div>
+            <div className="inline-flex w-fit items-center gap-2 rounded-full border border-brand/30 bg-brand/10 px-4 py-2 text-sm font-semibold text-brand">
+              <MapPin className="h-4 w-4" />
+              {lang === "de" ? "Algerien im Fokus" : "Algeria in focus"}
+            </div>
+          </div>
+        </Reveal>
+
+        <div className="mt-9 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+          {countries.map((country, index) => (
+            <Reveal key={country.code} delay={index * 0.04}>
+              <article
+                className={`group relative h-full overflow-hidden rounded-xl border p-5 transition duration-300 hover:-translate-y-1 ${
+                  country.primary
+                    ? "border-brand bg-gradient-to-br from-brand/20 to-brand/5 lg:col-span-2"
+                    : "border-white/10 bg-white/[0.04] hover:border-brand/50"
+                } ${country.primary ? "md:col-span-2 lg:col-span-2" : ""}`}
+              >
+                {country.primary && (
+                  <div className="absolute right-4 top-4 rounded-full bg-brand px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-primary-foreground">
+                    {lang === "de" ? "Hauptmarkt" : "Primary market"}
+                  </div>
+                )}
+                <div className="flex items-center gap-4">
+                  <span
+                    className={`grid shrink-0 place-items-center rounded-lg border text-2xl ${
+                      country.primary
+                        ? "h-16 w-16 border-brand/40 bg-brand/10"
+                        : "h-12 w-12 border-white/10 bg-white/[0.05]"
+                    }`}
+                    aria-hidden="true"
+                  >
+                    {country.flag}
+                  </span>
+                  <div className={country.primary ? "pr-20" : ""}>
+                    <div className="text-[10px] font-bold tracking-[0.18em] text-white/40">
+                      {country.code}
+                    </div>
+                    <h3 className={`mt-1 font-bold ${country.primary ? "text-2xl" : "text-lg"}`}>
+                      {country.name}
+                    </h3>
+                  </div>
+                </div>
+                <p className="mt-5 text-sm leading-relaxed text-white/65">{country.role}</p>
+              </article>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function FinalCta() {
   const { lang } = useLang();
   return (
@@ -775,6 +897,24 @@ function Contact() {
               <BadgeCheck className="h-5 w-5" />
             </span>
             <span className="text-sm font-medium text-foreground">{COMPANY.fullName}</span>
+          </div>
+          <div className="mt-3 grid gap-3 sm:grid-cols-2">
+            <a
+              href={`mailto:${COMPANY.email}`}
+              className="flex items-center gap-3 rounded-lg border border-border bg-card p-4 text-sm text-foreground transition hover:border-brand/50"
+            >
+              <Mail className="h-4 w-4 shrink-0 text-brand" />
+              {COMPANY.email}
+            </a>
+            <a
+              href={`https://${COMPANY.website}`}
+              target="_blank"
+              rel="noreferrer"
+              className="flex items-center gap-3 rounded-lg border border-border bg-card p-4 text-sm text-foreground transition hover:border-brand/50"
+            >
+              <MapPin className="h-4 w-4 shrink-0 text-brand" />
+              {COMPANY.website}
+            </a>
           </div>
         </div>
         <QuoteForm />
