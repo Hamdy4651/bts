@@ -301,6 +301,9 @@ export const api = {
 export const COMPANY = {
   name: "BTS",
   fullName: "Business Translations & Service",
+  personName: "Hocine Koulache",
+  address: "Josf-wild-str.14",
+  postalAddress: "97294 Unterpleichfeld",
   email: "hocine@koulache-bts.com",
   website: "www.koulache-bts.com",
 };

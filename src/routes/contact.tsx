@@ -1,14 +1,15 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Languages, Wrench } from "lucide-react";
+import { ArrowRight, Languages, MapPin, UserRound, Wrench } from "lucide-react";
 import projectImage from "@/assets/WhatsApp Image 2026-11-16 at 7.18.12 PM (3).jpeg";
 import { QuoteForm } from "@/components/site/QuoteForm";
 import { Reveal } from "@/components/site/Reveal";
+import { COMPANY } from "@/lib/data";
 import { useLang } from "@/lib/i18n";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: "Contact BTS – Business Translations & Service" },
+      { title: "Hocine Koulache – BTS" },
       {
         name: "description",
         content:
@@ -33,11 +34,22 @@ function ContactPage() {
               {t("nav.contact")}
             </div>
             <h1 className="mt-3 text-4xl font-bold text-foreground lg:text-5xl">
-              {lang === "de"
-                ? "Lassen Sie uns über Ihr Projekt sprechen."
-                : "Let's talk about your project."}
+              Hocine Koulache
             </h1>
-            <p className="mt-5 text-muted-foreground">{t("quote.subtitle")}</p>
+            <div className="mt-5 grid gap-3 text-sm text-muted-foreground">
+              <div className="flex items-center gap-3 rounded-lg border border-border bg-card p-4">
+                <UserRound className="h-5 w-5 shrink-0 text-brand" />
+                <span className="font-medium text-foreground">{COMPANY.personName}</span>
+              </div>
+              <div className="flex items-start gap-3 rounded-lg border border-border bg-card p-4">
+                <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-brand" />
+                <span>
+                  {COMPANY.address}
+                  <br />
+                  {COMPANY.postalAddress}
+                </span>
+              </div>
+            </div>
             <div className="mt-8 overflow-hidden rounded-xl border border-border">
               <img
                 src={projectImage}

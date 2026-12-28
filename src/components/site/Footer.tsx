@@ -37,6 +37,8 @@ export function Footer() {
               >
                 {COMPANY.website}
               </a>
+              <span>{COMPANY.address}</span>
+              <span>{COMPANY.postalAddress}</span>
             </div>
           </div>
 

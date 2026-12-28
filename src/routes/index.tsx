@@ -941,7 +941,7 @@ function Contact() {
             <span className="grid h-10 w-10 place-items-center rounded-lg bg-brand/10 text-brand">
               <BadgeCheck className="h-5 w-5" />
             </span>
-            <span className="text-sm font-medium text-foreground">{COMPANY.fullName}</span>
+            <span className="text-sm font-medium text-foreground">{COMPANY.personName}</span>
           </div>
           <div className="mt-3 grid gap-3 sm:grid-cols-2">
             <a
@@ -958,7 +958,9 @@ function Contact() {
               className="flex items-center gap-3 rounded-lg border border-border bg-card p-4 text-sm text-foreground transition hover:border-brand/50"
             >
               <MapPin className="h-4 w-4 shrink-0 text-brand" />
-              {COMPANY.website}
+              <span>
+                {COMPANY.address}, {COMPANY.postalAddress}
+              </span>
             </a>
           </div>
         </div>
